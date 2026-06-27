@@ -1,0 +1,115 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000000; /* negro puro: protege el panel OLED */
+    color: #f0f0f0;
+    font-family: "Samsung Sans", "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3vh;
+}
+
+/* Reloj actual: el elemento protagonista */
+.clock {
+    font-size: 20vh;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+.clock.ringing { color: #ff3b30; animation: blink 0.6s steps(1) infinite; }
+
+@keyframes blink { 50% { opacity: 0.12; } }
+
+.alarm-label {
+    font-size: 2.4vh;
+    letter-spacing: 0.5em;
+    color: #777;
+    margin-top: 1vh;
+}
+
+/* Selector HH:MM de la alarma */
+.picker {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+}
+.picker .colon { font-size: 8vh; font-weight: 200; color: #666; }
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.2vh 3vw;
+    border-radius: 16px;
+    border: 3px solid transparent;
+    background: #0a0a0a;
+}
+.field .value { font-size: 8vh; font-weight: 300; font-variant-numeric: tabular-nums; }
+.field .label { font-size: 2vh; letter-spacing: 0.3em; color: #888; margin-top: 0.5vh; }
+
+.btn {
+    font-size: 3.6vh;
+    font-weight: 400;
+    color: #f0f0f0;
+    background: #111;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    padding: 1.8vh 5vw;
+    cursor: pointer;
+}
+.btn.armed { background: #143; color: #b9f6ca; } /* verde tenue cuando está activada */
+
+/* Foco visible a distancia con el mando */
+.field:focus,
+.btn:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: #1e1e1e;
+    box-shadow: 0 0 0 2px #000, 0 0 24px rgba(255, 255, 255, 0.35);
+}
+.btn.armed:focus { background: #1d5a3f; }
+
+.status {
+    font-size: 3vh;
+    color: #9ad;
+    min-height: 3.4vh;
+}
+.status.off { color: #666; }
+
+.hint {
+    position: absolute;
+    bottom: 3vh;
+    font-size: 2vh;
+    color: #555;
+}
+
+/* === Amanecer === el fondo y el color de texto los anima main.js (negro→luz, blanco→negro) */
+.sunrise {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background: #000000;
+    color: #ffffff;
+}
+.sunrise.hidden { display: none; }
+.sunrise-time { font-size: 28vh; font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
+.sunrise-msg  { font-size: 6vh;  font-weight: 300; letter-spacing: 0.1em; }
+.sunrise-hint { font-size: 2.4vh; opacity: 0.6; margin-top: 4vh; }

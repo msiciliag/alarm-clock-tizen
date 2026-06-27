@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Alarma</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css"/>
+</head>
+<body>
+    <main id="app">
+        <!-- Reloj con la hora actual -->
+        <div id="clock" class="clock">--:--</div>
+
+        <div class="alarm-label">ALARMA</div>
+
+        <!-- Hora de la alarma: ◄ ► enfocar, ▲ ▼ ajustar -->
+        <div id="picker" class="picker">
+            <div class="field" id="field-hour" tabindex="0">
+                <span class="value">07</span>
+                <span class="label">HORA</span>
+            </div>
+            <div class="colon">:</div>
+            <div class="field" id="field-min" tabindex="0">
+                <span class="value">00</span>
+                <span class="label">MIN</span>
+            </div>
+        </div>
+
+        <button id="btn-toggle" class="btn" tabindex="0">Activar alarma</button>
+
+        <div id="status" class="status">Alarma desactivada</div>
+
+        <p class="hint">◄ ► navegar · ▲ ▼ ajustar (mantén pulsado para ir rápido) · OK activar/parar · Volver salir</p>
+    </main>
+
+    <!-- Amanecer: pantalla que sale al sonar la alarma. Negro→luz solar, letras blancas→negras. -->
+    <div id="sunrise" class="sunrise hidden">
+        <div id="sunrise-time" class="sunrise-time">07:00</div>
+        <div class="sunrise-msg">Buenos días</div>
+        <div class="sunrise-hint">OK o Volver para parar</div>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>
